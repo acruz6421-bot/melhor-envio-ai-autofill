@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melhor Envio AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 Melhor Envio AI</h1>
+      <button id="settings-toggle" title="Configurações">⚙️</button>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="main">Preencher</button>
+      <button class="tab" data-tab="history">Histórico</button>
+    </div>
+
+    <!-- ════════ MAIN VIEW ════════ -->
+    <div id="tab-main" class="tab-content active">
+      <div class="input-group">
+        <div class="label-row">
+          <label for="raw-address">Endereço Bruto</label>
+          <button id="btn-paste" class="btn-icon" title="Colar e Organizar automaticamente">📋 Colar e
+            Organizar</button>
+        </div>
+        <textarea id="raw-address" placeholder="Cole o endereço aqui ou use o botão acima..."></textarea>
+      </div>
+
+      <div class="row">
+        <div class="input-group flex-1">
+          <label for="model-select">Modelo IA</label>
+          <select id="model-select">
+            <option value="mistral-small">Small (Padrão)</option>
+            <option value="mistral-medium">Medium (Precisão)</option>
+            <option value="mistral-tiny">Tiny (Rápido)</option>
+          </select>
+        </div>
+        <button id="btn-parse" class="btn-primary self-end">Organizar com IA</button>
+      </div>
+
+      <div id="preview" class="preview-box hidden">
+        <h3>Prévia</h3>
+        <div id="structured-data"></div>
+        <button id="btn-fill" class="btn-success">Preencher Formulário</button>
+      </div>
+
+      <div id="status"></div>
+    </div>
+
+    <!-- ════════ HISTORY VIEW ════════ -->
+    <div id="tab-history" class="tab-content">
+      <div id="history-list"></div>
+      <button id="btn-clear-history" class="btn-danger">Limpar Histórico</button>
+    </div>
+
+    <!-- ════════ SETTINGS VIEW ════════ -->
+    <div id="settings-view" class="hidden">
+      <h3>Configurações</h3>
+      <div class="input-group">
+        <label for="api-key">Mistral API Key</label>
+        <input type="password" id="api-key" placeholder="Insira sua chave...">
+      </div>
+      <button id="btn-save-settings" class="btn-secondary">Salvar</button>
+      <button id="btn-back" class="btn-text">← Voltar</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
